@@ -1,0 +1,5 @@
+storage/*.db*
+logs/*.log*
+.env
+__pycache__/
+.pytest_cache/

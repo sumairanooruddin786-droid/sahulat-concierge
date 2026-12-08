@@ -1,0 +1,18 @@
+service_id,category,service_name,min_price_pkr,max_price_pkr
+S001,Home Services,AC Repair,2500,6000
+S002,Home Services,Electrician,800,3000
+S003,Home Services,Plumber,700,2800
+S004,Home Services,Deep Cleaning,3000,9000
+S005,Home Services,Carpenter,1000,4000
+S006,Home Services,Pest Control,2500,7000
+S007,Health,GP Consultation,1000,2500
+S008,Health,Lab Test at Home,1500,6000
+S009,Health,Physiotherapy Session,2000,4500
+S010,Health,Dental Check-up,1500,4000
+S011,Bills & Top-ups,Electricity Bill,2000,25000
+S012,Bills & Top-ups,Mobile Top-up,100,2000
+S013,Bills & Top-ups,Internet Bill,2500,6000
+S014,Bills & Top-ups,Gas Bill,500,6000
+S015,Education,Home Tutor (Math),3000,12000
+S016,Education,Quran Tutor,2500,8000
+S017,Education,Coding Class,4000,15000

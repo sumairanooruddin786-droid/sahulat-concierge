@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahulat Concierge</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b3c49'/%3E%3Cpath d='M8 21c3-9 13-9 16 0' stroke='%23f5b301' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='2.4' fill='%23f5b301'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+
+<div id="login" class="login" hidden>
+  <div class="login-art" aria-hidden="true"></div>
+  <div class="login-card">
+    <div class="logo"><svg viewBox="0 0 32 32" width="44" height="44"><rect width="32" height="32" rx="9" fill="#0b3c49"/><path d="M8 21c3-9 13-9 16 0" stroke="#f5b301" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="12" r="2.4" fill="#f5b301"/></svg>
+      <div><h1>Sahulat</h1><span class="ur">سہولت</span></div></div>
+    <p class="sub">One chat for home services, doctors, refunds and policy questions. Pick a demo customer to begin.</p>
+    <input id="cust-q" type="search" placeholder="Search name, area, customer ID or booking ID (e.g. B006596)" autocomplete="off" aria-label="Search customers">
+    <ul id="cust-list" class="cust-list"></ul>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <div class="logo sm"><svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#f5b301"/><path d="M8 21c3-9 13-9 16 0" stroke="#0b3c49" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="16" cy="12" r="2.4" fill="#0b3c49"/></svg>
+      <b>Sahulat</b><span class="ur">سہولت</span><em>concierge</em></div>
+    <div class="top-r">
+      <span class="status"><i id="llm-dot" class="dot"></i><span id="llm-text">checking…</span></span>
+      <button id="btn-switch" class="ghost-sm">Switch customer</button>
+    </div>
+  </header>
+
+  <aside class="rail">
+    <section class="wallet">
+      <div class="w-top"><span>Sahulat Wallet</span><span class="sim">simulated</span></div>
+      <div class="w-bal" id="wallet">–</div>
+      <div class="meter" id="meter" role="progressbar" aria-label="Session spend"><i id="meter-fill"></i></div>
+      <div class="w-foot" id="spend-text"></div>
+    </section>
+    <section class="who">
+      <div class="avatar" id="who-av"></div>
+      <div><div class="who-name" id="who-name"></div><div class="muted small" id="who-meta"></div></div>
+    </section>
+    <section class="panel">
+      <h2>Remembered</h2>
+      <div id="memory" class="chips"></div>
+    </section>
+    <section class="panel grow">
+      <h2>Bookings</h2>
+      <ul id="bookings" class="dockets"></ul>
+    </section>
+    <section class="panel">
+      <h2>Support tickets</h2>
+      <ul id="tickets" class="tlist"></ul>
+    </section>
+  </aside>
+
+  <main class="chat">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="chips" class="suggest"></div>
+    <form id="composer" class="composer" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="1500" placeholder="Type in English, Roman Urdu or اردو…" aria-label="Message"></textarea>
+      <button id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <div class="foot-actions"><button id="btn-new" class="link">Start a new chat</button><span class="muted small">Synthetic demo data. Payments are simulated.</span></div>
+  </main>
+
+  <aside class="inspect">
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="trace" role="tab">Agent trace</button>
+      <button class="tab" data-tab="logs" role="tab">Logs</button>
+    </nav>
+    <div id="pane-trace" class="pane">
+      <div id="trace" class="trace"></div>
+    </div>
+    <div id="pane-logs" class="pane" hidden>
+      <div class="muted small pad">Redacted JSON log, metadata only. <button id="logs-refresh" class="link">Refresh</button></div>
+      <pre id="logs" class="logs"></pre>
+    </div>
+    <footer id="turn-metrics" class="metrics"></footer>
+  </aside>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

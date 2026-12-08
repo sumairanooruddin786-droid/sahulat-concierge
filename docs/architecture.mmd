@@ -1,0 +1,24 @@
+flowchart LR
+  U["Browser UI (HTML / CSS / JS)<br/>chat, confirm card, live trace"] -->|"/api/chat  /api/decision"| API["FastAPI"]
+  API --> IG{"Input guard<br/>injection, secrets, bulk data,<br/>empty / too long"}
+  IG -->|blocked| OUT["Reply + confirmation card"]
+  IG --> CG{"Pending action and<br/>short yes / no?"}
+  CG -->|"yes / no, or Confirm button"| EX["Confirmation gate<br/>execute_pending: atomic tx,<br/>re-checks slot, spend limit, wallet"]
+  CG -->|otherwise| OR["Orchestrator<br/>Llama 3.1 8B router + keyword fallback"]
+  OR --> SP
+  subgraph SP["Specialists: Llama 3.3 70B tool calling on Groq, handoff between them"]
+    direction TB
+    HS["Home Services<br/>home, tutors, bills"]
+    HA["Health<br/>appointments"]
+    PS["Policy and Support<br/>refunds, cancel, complaints"]
+  end
+  SP --> TOOLS["Tools: search_providers, check_availability,<br/>propose_booking / cancel / reschedule, lookup_*,<br/>retrieve_policy, escalate_to_human, remember"]
+  TOOLS --> DB[("SQLite<br/>bookings, wallet, sessions, messages,<br/>memory, pending_actions, tickets, traces")]
+  TOOLS --> POL["Policy index<br/>TF-IDF over sahulat_policies_faq.md"]
+  EX --> DB
+  SP --> OG{"Output guard<br/>no fake booked claims, PII scrub"}
+  OG --> OUT
+  EX --> OUT
+  OUT --> U
+  API -.->|every step| TR["Tracer: traces table + redacted JSON log file"]
+  TR -.-> U
