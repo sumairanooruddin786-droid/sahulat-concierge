@@ -55,12 +55,13 @@ Run checks: `pytest` (39 automated tests, no API key needed) and `python -m eval
 - Provider gender is not in the data pack, so a "female provider" request is only added as a note, never guaranteed.
 - Availability exists only for 6-12 Dec 2026. Outside that window the clock is pinned to 2026-12-06 09:00 (override with `APP_NOW`).
 - Only the simulated wallet and cash on service are bookable; Raast/JazzCash/Easypaisa/card are described in policy but not simulated.
-- Roman Urdu routing/replies depend on the Groq-hosted Llama models; quality varies and the eval is non-deterministic, so run it twice before quoting a pass rate.
+- Roman Urdu routing/replies depend on the Groq-hosted open models; quality varies and the eval is non-deterministic. Latest run (9 Dec 2026): 10/10 scenarios, 16/16 checks, mean turn latency 14.3 s, estimated cost USD 0.037 for all 10. Earlier runs on the same code line scored 6/10 and 7/10 before two fixes (the LLM router's answers were cut off, and booking requests that mentioned the wallet were handed to the wrong specialist). One scenario (S2) was changed from "kal shaam" to "kal subah" because the seeded doctors only have morning slots.
+- Mean latency is high because the free Groq plan rate-limits; the app waits and retries.
 - The messy CSVs in the data pack were not used (this option does not need cleaning).
 
 ## AI tools declaration
 
-This project was built with **Claude (Anthropic)** as an AI coding assistant, plus public libraries (FastAPI, httpx, scikit-learn, pytest). Runtime LLMs: Llama 3.3 70B and Llama 3.1 8B via Groq. All data is the synthetic Sahulat Data Pack. No API keys are committed (`.env` is git-ignored).
+This project was built with **Claude (Anthropic)** as an AI coding assistant, plus public libraries (FastAPI, httpx, scikit-learn, pytest). Runtime LLMs: GPT-OSS 120B and GPT-OSS 20B via Groq. All data is the synthetic Sahulat Data Pack. No API keys are committed (`.env` is git-ignored).
 
 ## Layout
 

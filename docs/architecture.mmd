@@ -4,9 +4,9 @@ flowchart LR
   IG -->|blocked| OUT["Reply + confirmation card"]
   IG --> CG{"Pending action and<br/>short yes / no?"}
   CG -->|"yes / no, or Confirm button"| EX["Confirmation gate<br/>execute_pending: atomic tx,<br/>re-checks slot, spend limit, wallet"]
-  CG -->|otherwise| OR["Orchestrator<br/>Llama 3.1 8B router + keyword fallback"]
+  CG -->|otherwise| OR["Orchestrator<br/>GPT-OSS 20B router + keyword fallback"]
   OR --> SP
-  subgraph SP["Specialists: Llama 3.3 70B tool calling on Groq, handoff between them"]
+  subgraph SP["Specialists: GPT-OSS 120B tool calling on Groq, handoff between them"]
     direction TB
     HS["Home Services<br/>home, tutors, bills"]
     HA["Health<br/>appointments"]
